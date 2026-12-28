@@ -4,7 +4,7 @@
 
 Calendário minimalista em tela cheia inspirado em design editorial suíço (*grade de 4 faixas horizontais*, tipografia neo-grotesca e paleta distinta para cada um dos 12 meses).
 
-> Inspiração visual: *2026 Calendar Wallpaper* por `@robert.mccombe`.
+> Inspiração visual: *2026 Calendar Wallpaper*.
 
 ## Recursos
 
