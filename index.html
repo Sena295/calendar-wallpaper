@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar Wallpaper — Editorial 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Main full-viewport Swiss editorial calendar canvas -->
+  <main id="wallpaper" class="wallpaper" aria-label="Editorial Calendar Wallpaper">
+    <div class="grid-stage">
+      <!-- Band 1: Top metadata row -->
+      <section class="grid-band band-1" aria-label="Month summary">
+        <div class="meta-row">
+          <div class="meta-col meta-left">
+            <span id="meta-days">28 Days</span>
+            <span id="meta-weekends">4 Weekends</span>
+          </div>
+          <div class="meta-col meta-mid">
+            <span id="meta-begins">Begins Sunday</span>
+            <span id="meta-ends">Ends Saturday</span>
+          </div>
+          <div class="meta-col meta-right">
+            <span id="meta-issue">Issue 02</span>
+            <span id="meta-year">2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Hero month name aligned to top hairline & baseline on bottom hairline -->
+      <section class="grid-band band-2" aria-label="Month name">
+        <h1 id="hero-month" class="hero-month">February</h1>
+      </section>
+
+      <!-- Band 3: Negative space editorial band -->
+      <section class="grid-band band-3" aria-hidden="true"></section>
+
+      <!-- Band 4: Bottom editorial day list -->
+      <section class="grid-band band-4" aria-label="Days of the month">
+        <div id="days-list" class="days-list"></div>
+      </section>
+
+      <!-- Monumental month numeral anchored bottom-right across bands 3–4 -->
+      <div id="hero-number" class="hero-number" aria-hidden="true">02</div>
+    </div>
+  </main>
+
+  <!-- 12-Month Gallery Overview -->
+  <section id="gallery-overlay" class="gallery-overlay" hidden aria-label="12-month overview">
+    <div class="gallery-header">
+      <div class="gallery-title">
+        <span id="gallery-year-label">2026</span>
+        <span id="gallery-subtitle">12-Month Collection</span>
+      </div>
+      <div class="gallery-actions">
+        <button type="button" class="pill-btn" id="btn-export-all-gallery">Export all 12 (4K)</button>
+        <button type="button" class="pill-btn" id="btn-close-gallery" aria-label="Close gallery">Close (Esc)</button>
+      </div>
+    </div>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </section>
+
+  <!-- Whisper-quiet auto-hiding floating toolbar -->
+  <nav id="toolbar" class="toolbar" aria-label="Calendar controls">
+    <div class="toolbar-group">
+      <button type="button" class="tb-btn tb-icon" id="btn-prev" title="Previous month (←)" aria-label="Previous month">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+      </button>
+      <select id="select-month" class="tb-select" aria-label="Select month"></select>
+      <button type="button" class="tb-btn tb-icon" id="btn-next" title="Next month (→)" aria-label="Next month">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+      </button>
+    </div>
+
+    <span class="tb-sep" aria-hidden="true"></span>
+
+    <div class="toolbar-group">
+      <button type="button" class="tb-btn tb-icon" id="btn-year-prev" title="Previous year" aria-label="Previous year">−</button>
+      <span id="toolbar-year" class="tb-year">2026</span>
+      <button type="button" class="tb-btn tb-icon" id="btn-year-next" title="Next year" aria-label="Next year">+</button>
+    </div>
+
+    <span class="tb-sep" aria-hidden="true"></span>
+
+    <button type="button" class="tb-btn" id="btn-lang" title="Switch language (EN / PT-BR)">EN</button>
+    <button type="button" class="tb-btn" id="btn-gallery" title="All 12 months (G)">All 12</button>
+    <button type="button" class="tb-btn" id="btn-settings" title="Customize appearance">Style</button>
+
+    <span class="tb-sep" aria-hidden="true"></span>
+
+    <div class="dropdown-wrap">
+      <button type="button" class="tb-btn tb-primary" id="btn-export-menu" title="Download wallpaper PNG">
+        PNG
+        <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+      </button>
+      <div id="export-popover" class="popover" hidden>
+        <div class="popover-label" id="lbl-export-res">Export current month</div>
+        <button type="button" class="pop-item" data-export="1920x1080">1920 × 1080 <span>Full HD</span></button>
+        <button type="button" class="pop-item" data-export="2560x1440">2560 × 1440 <span>QHD 2K</span></button>
+        <button type="button" class="pop-item" data-export="3840x2160">3840 × 2160 <span>4K UHD</span></button>
+        <button type="button" class="pop-item" data-export="3440x1440">3440 × 1440 <span>Ultrawide</span></button>
+        <div class="popover-divider"></div>
+        <button type="button" class="pop-item" data-export="all-3840x2160">All 12 months <span>4K PNGs</span></button>
+        <button type="button" class="pop-item" data-export="all-1920x1080">All 12 months <span>FHD PNGs</span></button>
+      </div>
+    </div>
+
+    <button type="button" class="tb-btn tb-icon" id="btn-fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Style customizer popover -->
+  <aside id="style-panel" class="style-panel" hidden aria-label="Appearance settings">
+    <div class="style-row">
+      <label for="input-bg" id="lbl-bg">Background</label>
+      <div class="color-field">
+        <input type="color" id="input-bg" />
+        <input type="text" id="input-bg-hex" maxlength="7" spellcheck="false" />
+      </div>
+    </div>
+    <div class="style-row">
+      <label for="input-ink" id="lbl-ink">Typography</label>
+      <div class="color-field">
+        <input type="color" id="input-ink" />
+        <input type="text" id="input-ink-hex" maxlength="7" spellcheck="false" />
+      </div>
+    </div>
+    <div class="style-row toggle-row">
+      <label for="toggle-grid" id="lbl-grid">Grid hairlines</label>
+      <input type="checkbox" id="toggle-grid" checked />
+    </div>
+    <div class="style-row toggle-row">
+      <label for="toggle-today" id="lbl-today">Highlight today</label>
+      <input type="checkbox" id="toggle-today" />
+    </div>
+    <div class="style-row toggle-row">
+      <label for="toggle-safe-margin" id="lbl-safe">Taskbar / dock margin</label>
+      <input type="checkbox" id="toggle-safe-margin" />
+    </div>
+    <div class="style-row toggle-row">
+      <label for="toggle-pure" id="lbl-pure">Auto-hide toolbar</label>
+      <input type="checkbox" id="toggle-pure" checked />
+    </div>
+    <div class="style-row toggle-row">
+      <label for="select-weekstart" id="lbl-weekstart">Week starts</label>
+      <select id="select-weekstart" class="style-select">
+        <option value="monday">Monday</option>
+        <option value="sunday">Sunday</option>
+      </select>
+    </div>
+    <div class="style-footer">
+      <button type="button" class="pill-btn small" id="btn-reset-colors">Reset palette</button>
+      <span id="style-hint" class="style-hint">Keys: ← → G F</span>
+    </div>
+  </aside>
+
+  <!-- Subtle toast feedback for PNG downloads -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
