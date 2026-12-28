@@ -290,6 +290,8 @@ body.toolbar-pinned .toolbar,
 }
 
 .tb-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   background: transparent;
   color: var(--ui-text);
@@ -297,14 +299,20 @@ body.toolbar-pinned .toolbar,
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
-  height: 28px;
-  padding: 0 8px;
+  line-height: 1.2;
+  height: auto;
+  padding: 6px 10px;
   border-radius: 999px;
   cursor: pointer;
   text-align: center;
+  text-align-last: center;
   white-space: nowrap;
   flex-shrink: 0;
   outline: none;
+}
+
+.tb-select::-ms-expand {
+  display: none;
 }
 
 .tb-select:hover {
